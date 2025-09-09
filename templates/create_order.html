@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+<style>
+    body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: url('/static/images/wood-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5em;
+    color: #fd7878;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+li {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #ffcc99;
+    padding-bottom: 5px;
+}
+
+form {
+    text-align: center;
+}
+
+input[type="submit"] {
+    background: linear-gradient(45deg, #ff6600, #ff3300);
+    color: white;
+    font-size: 1.2em;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 0 15px #ff3300;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff6600;
+}
+.card-title{
+    color:rgb(116, 228, 97)
+}
+
+</style>
+    {%if basket%}
+     <h1>🗒️ Ваше замовлення</h1>
+        <ul>
+            {%for name, data in basket.items()%}
+                <li>{{name}} , к-сть: {{data.num}}, ціна: {{data.price}}</li>
+            {%endfor%}
+            <h2 class="card-title" >Загальна сума: {{ total_price }} грн</h2> 
+        </ul>
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="submit" value="Оформити та оплатити замволення">
+
+        </form>
+    {%else%}
+        <h1>Ваш список замовлень пустий</h1>
+    {%endif%}
+</body>
+</html>

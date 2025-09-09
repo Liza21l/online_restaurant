@@ -1,0 +1,113 @@
+/* Загальні стилі */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f6f0eb;
+    color: white;
+}
+
+/* Темний фон секції */
+.dark-bg {
+    background-image: url("/static/pizza2.png");
+}
+
+/* Навігація */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #25252581;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 30px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #ff3c78;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4); /* затемнення */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.btn-view {
+    background: linear-gradient(90deg, #a11cf3, #e11f7b);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.btn-view:hover {
+    background: linear-gradient(90deg, #851ae0, #c51b66);
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 28px;
+    }
+    .hero-subtitle {
+        font-size: 14px;
+    }
+    .btn-view {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Головна</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dark-bg">
+  <nav class="navbar">
+    <div class="logo">🍕 Pizza Galaxy</div>
+    <ul class="nav-links">
+        {% if not current_user.is_authenticated %}
+          <li><a href="{{ url_for('login') }}">Увійти</a></li>
+          <li><a href="{{ url_for('register') }}">Реєстрація</a></li>
+        {% endif %}
+        {% if current_user.is_authenticated and current_user.nickname == 'Admin' %}
+          <li><a href="/add_position">Додати позицію</a></li>
+        {% endif %}
+        <li><a href="/create_order">Зробити замовлення</a></li>
+        <li><a href="/basket">Кошик</a> </li>
+        <li><a href="/my_orders">Мої замовлення</a> </li>
+        {% if current_user.is_authenticated %}
+        <li><a href="/reserved">Забронювати столик</a></li>
+        <li><a href="{{ url_for('account') }}">Мій акаунт</a></li>
+        {% endif %}
+      </ul>
+  </nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">DELICIOUS PIZZA</h1>
+    <p class="hero-subtitle">Приготована з любов’ю, як у справжній італійській родині. Тут кожна піца — це теплий вечір, усмішка і щастя на тарілці.</p>
+    <a href="{{ url_for('menu') }}" class="btn-view">VIEW MENU</a>
+  </div>
+</header>
+
+</body>
+</html>

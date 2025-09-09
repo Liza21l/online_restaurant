@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Перевірка бронювань</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+
+<div class="container py-5">
+    <h2 class="text-center mb-4 text-warning text-shadow">Перевірка бронювань</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-dark align-middle text-center">
+            <thead class="table-warning">
+                <tr>
+                    <th>ID</th>
+                    <th>Час</th>
+                    <th>Тип столика</th>
+                    <th>Користувач</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in all_reservations %}
+                <tr>
+                    <td>{{ res.id }}</td>
+                    <td>{{ res.time_start }}</td>
+                    <td>{{ res.type_table }}</td>
+                    <td>{{ res.user.nickname }}</td>
+                    <td>
+                        <form method="post" class="d-flex justify-content-center gap-2">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="reserv_id" value="{{ res.id }}">
+                            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

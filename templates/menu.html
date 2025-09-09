@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню піцерії</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #292c36, #2e1f38);
+            background-size: 400% 400%;
+            animation: gradientBG 25s ease infinite;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .menu-header {
+            text-align: center;
+            padding: 60px 0 30px;
+        }
+
+        .menu-header h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffc107;
+            text-shadow: 1px 1px 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-content h3 {
+            color: #ffdd57;
+            font-size: 1.5rem;
+        }
+
+        .menu-content p {
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .menu-content a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .menu-content a:hover {
+            background: linear-gradient(to right, #ff4b2b, #ff416c);
+            box-shadow: 0 0 10px #ff4b2b;
+        }
+        .searchBtn{
+            background: rgba(200, 200, 200, 0.619);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        .search-form {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px auto;
+        }
+
+        .search-form input[type="text"] {
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 16px;
+            width: 250px;
+        }
+
+        .search-form input::placeholder {
+            color: #ddd;
+        }
+
+        .searchBtn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffcc00;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-header">
+        <h2>🍕 Наше меню</h2>
+        <p >Обери свою ідеальну піцу — смачніше бути не може!</p>
+    </div>
+
+    <form method="post" class="search-form">
+    <input type="text" name="search_name" placeholder="Введіть назва позиції яку шукаєте">
+    <button class="searchBtn" type="submit">🔍</button>
+    </form>
+
+    <div class="menu-grid">
+        {% for position in all_positions %}
+            <div class="menu-item">
+                <img src="/static/menu/{{ position.file_name }}" alt="{{ position.name }}">
+                <div class="menu-content">
+                    <h3>{{ position.name }}</h3>
+                    <p>{{ position.ingredients }}</p>
+                    <a href="/position/{{ position.name }}">Оглянути детальніше</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <footer>
+        &copy; {{ year }} Pizza Galaxy — З любов’ю до смаку ♥
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

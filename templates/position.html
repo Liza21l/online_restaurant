@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ position.name }} - Деталі піци</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" 
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous" />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #ff7e5f, #feb47b);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .pizza-detail {
+        background: rgba(255 255 255 / 0.9);
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
+        max-width: 700px;
+        width: 100%;
+        padding: 25px;
+      }
+
+      .pizza-detail img {
+        border-radius: 12px;
+        max-height: 350px;
+        object-fit: cover;
+        width: 100%;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      }
+
+      .pizza-name {
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 0;
+      }
+
+      .pizza-weight {
+        font-size: 1rem;
+        color: #555;
+      }
+
+      .pizza-ingredients {
+        font-style: italic;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      .pizza-description {
+        background: #fff3e0;
+        border-radius: 8px;
+        padding: 15px;
+        white-space: pre-wrap;
+        font-family: 'Courier New', Courier, monospace;
+        margin-bottom: 20px;
+        color: #6b4c00;
+      }
+
+      .pizza-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #d84315;
+        margin-bottom: 25px;
+      }
+
+      form input[type="number"] {
+        max-width: 100px;
+      }
+
+      .btn-add {
+        background: linear-gradient(90deg, #ff416c, #ff4b2b);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 10px 25px;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+      }
+
+      .btn-add:hover {
+        background: linear-gradient(90deg, #ff4b2b, #ff416c);
+      }
+
+      .flash-messages .alert {
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        background-color: #ffcccc;
+        color: #a80000;
+        font-weight: 600;
+        text-align: center;
+      }
+    </style>
+</head>
+<body>
+
+<div class="pizza-detail">
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-messages">
+        <div class="alert">{{ messages[-1] }}</div>
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <img src="{{ url_for('static', filename='menu/' + position.file_name) }}" alt="{{ position.name }}">
+
+  <h1 class="pizza-name">{{ position.name }} <small class="pizza-weight">({{ position.weight }} гр)</small></h1>
+  <p class="pizza-ingredients">{{ position.ingredients }}</p>
+
+  <p><strong>Опис:</strong></p>
+  <pre class="pizza-description">{{ position.description }}</pre>
+
+  <p class="pizza-price">{{ position.price }} грн</p>
+
+
+  <form method="post" class="d-flex align-items-center gap-3 flex-wrap">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="name" value="{{ position.name }}">
+    <input type="hidden" name="price" value="{{ position.price }}">
+
+    <label for="num" class="form-label mb-0">Кількість:</label>
+    <input type="number" id="num" name="num" class="form-control" min="1" value="1" required>
+
+    <button type="submit" class="btn btn-add">Додати до кошику</button>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" 
+  integrity="sha384-HoA6eN3DqJmFycjrUe2RQMR01p60ozQ5r5KJxLKlfyy2KDyZqqGntLKpPi65TfXc" crossorigin="anonymous"></script>
+</body>
+</html>
